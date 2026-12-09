@@ -1,0 +1,7 @@
+# Binario auxiliar (el ejecutable entregable es "consumo")
+main
+*.o
+*.obj
+# Archivos temporales de draw.io
+.*.bkp
+*.bkp

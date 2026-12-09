@@ -1,0 +1,526 @@
+<mxfile host="Electron" agent="OpenCode" pages="3">
+  <diagram name="Flujo principal (main)" id="pagina-main">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1820" pageHeight="1860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;" value="Flujo principal (main): do { … } while (opcion != 6) y switch (opcion)" vertex="1">
+          <mxGeometry height="30" width="1200" x="60" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;" value="Inicio" vertex="1">
+          <mxGeometry height="50" width="160" x="440" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="init" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;" value="Inicializar variables:&#xa;lecturaAnterior = 0; lecturaActual = 0&#xa;precioKwh = 0; consumo = 0; costo = 0&#xa;tieneAnterior = false; tieneActual = false&#xa;tienePrecio = false; tieneResultado = false" vertex="1">
+          <mxGeometry height="100" width="360" x="340" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="do" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;" value="do" vertex="1">
+          <mxGeometry height="40" width="80" x="480" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="menu" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="mostrarMenu()" vertex="1">
+          <mxGeometry height="60" width="340" x="350" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="read" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="opcion = leerOpcion()&#xa;(valida que sea numérica: si falla, repite)" vertex="1">
+          <mxGeometry height="70" width="380" x="330" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="switch" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;" value="SWITCH (opcion)" vertex="1">
+          <mxGeometry height="70" width="300" x="370" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacing=6;spacingLeft=8;spacingTop=4;" value="caso 1:&#xa;valor = leerDouble(&quot;Ingrese la lectura anterior (kWh): &quot;)&#xa;si (valor &lt; 0) → mostrar &quot;Error: la lectura no puede ser negativa&quot;&#xa;si no → lecturaAnterior = valor; tieneAnterior = true; tieneResultado = false&#xa;break" vertex="1">
+          <mxGeometry height="110" width="760" x="800" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacing=6;spacingLeft=8;spacingTop=4;" value="caso 2:&#xa;valor = leerDouble(&quot;Ingrese la lectura actual (kWh): &quot;)&#xa;si (valor &lt; 0) → mostrar &quot;Error: la lectura no puede ser negativa&quot;&#xa;si no → lecturaActual = valor; tieneActual = true; tieneResultado = false&#xa;break" vertex="1">
+          <mxGeometry height="110" width="760" x="800" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacing=6;spacingLeft=8;spacingTop=4;" value="caso 3:&#xa;valor = leerDouble(&quot;Ingrese el precio por kWh: &quot;)&#xa;si (valor &lt;= 0) → mostrar &quot;Error: el precio debe ser mayor que 0&quot;&#xa;si no → precioKwh = valor; tienePrecio = true; tieneResultado = false&#xa;break" vertex="1">
+          <mxGeometry height="110" width="760" x="800" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacing=6;spacingLeft=8;spacingTop=4;" value="caso 4:&#xa;si (!tieneAnterior) → &quot;Error: falta registrar la lectura anterior&quot;&#xa;sino si (!tieneActual) → &quot;Error: falta registrar la lectura actual&quot;&#xa;sino si (!tienePrecio) → &quot;Error: falta ingresar el precio por kWh&quot;&#xa;sino si (lecturaActual &lt; lecturaAnterior) → &quot;Error: la lectura actual no puede ser menor que la anterior&quot;&#xa;sino:&#xa;    consumo = lecturaActual - lecturaAnterior;&#xa;    costo = consumo * precioKwh;&#xa;    tieneResultado = true;&#xa;    mostrarResultado(lecturaAnterior, lecturaActual, precioKwh, consumo, costo);&#xa;break" vertex="1">
+          <mxGeometry height="220" width="760" x="800" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacing=6;spacingLeft=8;spacingTop=4;" value="caso 5:&#xa;si (!tieneResultado) → mostrar &quot;No hay un resultado registrado...&quot;&#xa;si no → mostrarResultado(lecturaAnterior, lecturaActual, precioKwh, consumo, costo)&#xa;break" vertex="1">
+          <mxGeometry height="110" width="760" x="800" y="1210" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacing=6;spacingLeft=8;spacingTop=4;" value="caso 6:&#xa;mostrar &quot;Saliendo del sistema. Hasta luego.&quot;; break" vertex="1">
+          <mxGeometry height="80" width="760" x="800" y="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="cdef" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;verticalAlign=top;spacing=6;spacingLeft=8;spacingTop=4;" value="default:&#xa;mostrar &quot;Opcion invalida. Seleccione una opcion del 1 al 6.&quot;; break" vertex="1">
+          <mxGeometry height="80" width="760" x="800" y="1460" as="geometry" />
+        </mxCell>
+        <mxCell id="brk1" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1;" value="break" vertex="1">
+          <mxGeometry height="36" width="80" x="1600" y="577" as="geometry" />
+        </mxCell>
+        <mxCell id="brk2" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1;" value="break" vertex="1">
+          <mxGeometry height="36" width="80" x="1600" y="717" as="geometry" />
+        </mxCell>
+        <mxCell id="brk3" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1;" value="break" vertex="1">
+          <mxGeometry height="36" width="80" x="1600" y="857" as="geometry" />
+        </mxCell>
+        <mxCell id="brk4" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1;" value="break" vertex="1">
+          <mxGeometry height="36" width="80" x="1600" y="1052" as="geometry" />
+        </mxCell>
+        <mxCell id="brk5" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1;" value="break" vertex="1">
+          <mxGeometry height="36" width="80" x="1600" y="1247" as="geometry" />
+        </mxCell>
+        <mxCell id="brk6" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1;" value="break" vertex="1">
+          <mxGeometry height="36" width="80" x="1600" y="1372" as="geometry" />
+        </mxCell>
+        <mxCell id="brk7" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1;" value="break" vertex="1">
+          <mxGeometry height="36" width="80" x="1600" y="1482" as="geometry" />
+        </mxCell>
+        <mxCell id="cond" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="¿opcion != 6?" vertex="1">
+          <mxGeometry height="80" width="300" x="370" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="fin" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;" value="Fin" vertex="1">
+          <mxGeometry height="50" width="160" x="440" y="1775" as="geometry" />
+        </mxCell>
+        <mxCell id="e_start_init" edge="1" parent="1" source="start" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="init" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_init_do" edge="1" parent="1" source="init" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="do" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_do_menu" edge="1" parent="1" source="do" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="menu" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_menu_read" edge="1" parent="1" source="menu" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="read" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_read_switch" edge="1" parent="1" source="read" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="switch" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sw_c1" edge="1" parent="1" source="switch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="570" />
+              <mxPoint x="740" y="595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sw_c2" edge="1" parent="1" source="switch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="570" />
+              <mxPoint x="740" y="735" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sw_c3" edge="1" parent="1" source="switch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="570" />
+              <mxPoint x="740" y="875" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sw_c4" edge="1" parent="1" source="switch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="570" />
+              <mxPoint x="740" y="1070" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sw_c5" edge="1" parent="1" source="switch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c5" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="570" />
+              <mxPoint x="740" y="1265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sw_c6" edge="1" parent="1" source="switch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="570" />
+              <mxPoint x="740" y="1390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sw_c7" edge="1" parent="1" source="switch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cdef" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="570" />
+              <mxPoint x="740" y="1500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_c1_brk" edge="1" parent="1" source="c1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="brk1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2_brk" edge="1" parent="1" source="c2" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="brk2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c3_brk" edge="1" parent="1" source="c3" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="brk3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c4_brk" edge="1" parent="1" source="c4" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="brk4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c5_brk" edge="1" parent="1" source="c5" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="brk5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c6_brk" edge="1" parent="1" source="c6" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="brk6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c7_brk" edge="1" parent="1" source="cdef" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="brk7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_brk1_cond" edge="1" parent="1" source="brk1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cond" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1730" y="595" />
+              <mxPoint x="1730" y="1680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_brk2_cond" edge="1" parent="1" source="brk2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cond" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1730" y="735" />
+              <mxPoint x="1730" y="1680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_brk3_cond" edge="1" parent="1" source="brk3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cond" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1730" y="875" />
+              <mxPoint x="1730" y="1680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_brk4_cond" edge="1" parent="1" source="brk4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cond" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1730" y="1070" />
+              <mxPoint x="1730" y="1680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_brk5_cond" edge="1" parent="1" source="brk5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cond" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1730" y="1265" />
+              <mxPoint x="1730" y="1680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_brk6_cond" edge="1" parent="1" source="brk6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cond" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1730" y="1390" />
+              <mxPoint x="1730" y="1680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_brk7_cond" edge="1" parent="1" source="brk7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cond" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1730" y="1500" />
+              <mxPoint x="1730" y="1680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cond_do" edge="1" parent="1" source="cond" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="do" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="1680" />
+              <mxPoint x="200" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cond_do_lbl" connectable="0" parent="e_cond_do" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="Sí (repetir)" vertex="1">
+          <mxGeometry relative="1" x="-0.55" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cond_fin" edge="1" parent="1" source="cond" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="fin" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cond_fin_lbl" connectable="0" parent="e_cond_fin" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="No" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nota_funciones" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;spacing=8;" value="Funciones auxiliares:&#xa;• leerOpcion(): repite hasta que la opción sea numérica.&#xa;• leerDouble(mensaje): repite hasta que el valor sea numérico.&#xa;Si cin falla: muestran un error, hacen cin.clear() y&#xa;cin.ignore(numeric_limits&lt;streamsize&gt;::max(), &#39;\n&#39;), y repiten." vertex="1">
+          <mxGeometry height="120" width="760" x="800" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="nota_break" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=2;fontColor=#666666;" value="Cada case termina en break: sale del switch y se evalúa el while (opcion != 6)." vertex="1">
+          <mxGeometry height="40" width="700" x="800" y="1580" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Validaciones y caso 4" id="pagina-validaciones">
+    <mxGraphModel dx="1229" dy="897" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1820" pageHeight="1560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;" value="Validaciones de entrada y detalle del caso 4" vertex="1">
+          <mxGeometry height="30" width="1000" x="60" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="p2t1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#6c8ebf;" value="Función leerOpcion()" vertex="1">
+          <mxGeometry height="30" width="400" x="120" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;" value="Inicio función" vertex="1">
+          <mxGeometry height="45" width="200" x="220" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_prompt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;" value="Mostrar:&#xa;&quot;Seleccione una opcion: &quot;" vertex="1">
+          <mxGeometry height="50" width="260" x="190" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_read" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;" value="Leer opcion&#xa;(cin &gt;&gt; opcion)" vertex="1">
+          <mxGeometry height="50" width="260" x="190" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_dec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="¿cin falló?" vertex="1">
+          <mxGeometry height="80" width="180" x="230" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_err" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Mostrar:&#xa;&quot;Error: debe ingresar un numero de opcion.&quot;" vertex="1">
+          <mxGeometry height="50" width="300" x="500" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_clear" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;" value="cin.clear();&#xa;cin.ignore(numeric_limits&lt;streamsize&gt;::max(), &#39;\n&#39;);" vertex="1">
+          <mxGeometry height="50" width="300" x="500" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_ok" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;" value="cin.ignore(...)&#xa;return opcion" vertex="1">
+          <mxGeometry height="50" width="260" x="190" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_end" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;" value="Fin función" vertex="1">
+          <mxGeometry height="45" width="200" x="220" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_e1" edge="1" parent="1" source="f1_start" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="f1_prompt" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_e2" edge="1" parent="1" source="f1_prompt" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="f1_read" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_e3" edge="1" parent="1" source="f1_read" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="f1_dec" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_e4" edge="1" parent="1" source="f1_dec" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="f1_err" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_e4_lbl" connectable="0" parent="f1_e4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="Sí" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_e5" edge="1" parent="1" source="f1_err" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="f1_clear" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_loop" edge="1" parent="1" source="f1_clear" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="f1_prompt" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="445" />
+              <mxPoint x="860" y="205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f1_e6" edge="1" parent="1" source="f1_dec" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="f1_ok" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_e6_lbl" connectable="0" parent="f1_e6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="No" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_e7" edge="1" parent="1" source="f1_ok" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="f1_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2t2" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#6c8ebf;" value="Función leerDouble(mensaje)" vertex="1">
+          <mxGeometry height="30" width="500" x="980" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;" value="Inicio función" vertex="1">
+          <mxGeometry height="45" width="200" x="1080" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_prompt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;" value="Mostrar:&#xa;&quot;mensaje&quot;" vertex="1">
+          <mxGeometry height="50" width="260" x="1050" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_read" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;" value="Leer valor&#xa;(cin &gt;&gt; valor)" vertex="1">
+          <mxGeometry height="50" width="260" x="1050" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_dec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="¿cin falló?" vertex="1">
+          <mxGeometry height="80" width="180" x="1090" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_err" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Mostrar:&#xa;&quot;Error: entrada invalida. Debe ingresar un numero.&quot;" vertex="1">
+          <mxGeometry height="50" width="320" x="1360" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_clear" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;" value="cin.clear();&#xa;cin.ignore(numeric_limits&lt;streamsize&gt;::max(), &#39;\n&#39;);" vertex="1">
+          <mxGeometry height="50" width="320" x="1360" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_ok" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;" value="cin.ignore(...)&#xa;return valor" vertex="1">
+          <mxGeometry height="50" width="260" x="1050" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_end" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;" value="Fin función" vertex="1">
+          <mxGeometry height="45" width="200" x="1080" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_e1" edge="1" parent="1" source="f2_start" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="f2_prompt" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_e2" edge="1" parent="1" source="f2_prompt" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="f2_read" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_e3" edge="1" parent="1" source="f2_read" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="f2_dec" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_e4" edge="1" parent="1" source="f2_dec" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="f2_err" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_e4_lbl" connectable="0" parent="f2_e4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="Sí" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_e5" edge="1" parent="1" source="f2_err" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="f2_clear" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_loop" edge="1" parent="1" source="f2_clear" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="f2_prompt" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1740" y="445" />
+              <mxPoint x="1740" y="205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f2_e6" edge="1" parent="1" source="f2_dec" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="f2_ok" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_e6_lbl" connectable="0" parent="f2_e6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="No" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_e7" edge="1" parent="1" source="f2_ok" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="f2_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2t3" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#6c8ebf;" value="Detalle del caso 4: orden exacto de las validaciones" vertex="1">
+          <mxGeometry height="30" width="800" x="120" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;" value="Caso 4" vertex="1">
+          <mxGeometry height="45" width="180" x="180" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="¿!tieneAnterior?" vertex="1">
+          <mxGeometry height="80" width="240" x="150" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Error: falta registrar la lectura anterior" vertex="1">
+          <mxGeometry height="50" width="320" x="470" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="¿!tieneActual?" vertex="1">
+          <mxGeometry height="80" width="240" x="150" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Error: falta registrar la lectura actual" vertex="1">
+          <mxGeometry height="50" width="320" x="470" y="925" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="¿!tienePrecio?" vertex="1">
+          <mxGeometry height="80" width="240" x="150" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Error: falta ingresar el precio por kWh" vertex="1">
+          <mxGeometry height="50" width="320" x="470" y="1045" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_d4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="¿lecturaActual &lt; lecturaAnterior?" vertex="1">
+          <mxGeometry height="80" width="280" x="130" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Error: la lectura actual no puede ser menor" vertex="1">
+          <mxGeometry height="50" width="320" x="470" y="1165" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_calc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center;verticalAlign=middle;" value="consumo = lecturaActual - lecturaAnterior;&#xa;costo = consumo * precioKwh;&#xa;tieneResultado = true;&#xa;mostrarResultado(lecturaAnterior, lecturaActual,&#xa;precioKwh, consumo, costo);" vertex="1">
+          <mxGeometry height="100" width="300" x="120" y="1270" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_break" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1;" value="break" vertex="1">
+          <mxGeometry height="45" width="120" x="900" y="1420" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_start" edge="1" parent="1" source="c4_start" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;" target="c4_d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d1e1" edge="1" parent="1" source="c4_d1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c4_e1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d1e1_lbl" connectable="0" parent="c4_e_d1e1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="Sí" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d1d2" edge="1" parent="1" source="c4_d1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="c4_d2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d1d2_lbl" connectable="0" parent="c4_e_d1d2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="No" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d2e2" edge="1" parent="1" source="c4_d2" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c4_e2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d2e2_lbl" connectable="0" parent="c4_e_d2e2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="Sí" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d2d3" edge="1" parent="1" source="c4_d2" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="c4_d3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d2d3_lbl" connectable="0" parent="c4_e_d2d3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="No" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d3e3" edge="1" parent="1" source="c4_d3" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c4_e3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d3e3_lbl" connectable="0" parent="c4_e_d3e3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="Sí" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d3d4" edge="1" parent="1" source="c4_d3" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="c4_d4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d3d4_lbl" connectable="0" parent="c4_e_d3d4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="No" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d4e4" edge="1" parent="1" source="c4_d4" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c4_e4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d4e4_lbl" connectable="0" parent="c4_e_d4e4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="Sí" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d4calc" edge="1" parent="1" source="c4_d4" style="edgeStyle=none;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="c4_calc" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_e_d4calc_lbl" connectable="0" parent="c4_e_d4calc" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="No" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_c4_e1_brk" edge="1" parent="1" source="c4_e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c4_break" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="830" />
+              <mxPoint x="850" y="1442" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4_c4_e2_brk" edge="1" parent="1" source="c4_e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c4_break" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="950" />
+              <mxPoint x="850" y="1442" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4_c4_e3_brk" edge="1" parent="1" source="c4_e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c4_break" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="1070" />
+              <mxPoint x="850" y="1442" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4_c4_e4_brk" edge="1" parent="1" source="c4_e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c4_break" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="1190" />
+              <mxPoint x="850" y="1442" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4_c4_calc_brk" edge="1" parent="1" source="c4_calc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#666666;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c4_break" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="1320" />
+              <mxPoint x="850" y="1442" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Pseudocódigo" id="pagina-pseudocodigo">
+    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="1846" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3title" value="Pseudocódigo: Sistema básico de control del consumo eléctrico del hogar" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pseudocode" value="&lt;pre style=&#39;font-family: &#39;Courier New&#39;, monospace; font-size: 13px; line-height: 1.35; margin: 0; white-space: pre-wrap;&#39;&gt;Algoritmo ConsumoElectricoHogar&#xa;    // Variables&#xa;    Definir lecturaAnterior, lecturaActual, precioKwh Como Real&#xa;    Definir consumo, costo Como Real&#xa;    Definir tieneAnterior, tieneActual, tienePrecio Como Logico&#xa;    Definir tieneResultado Como Logico&#xa;    Definir opcion, valor Como Entero&#xa;&#xa;    // Inicializacion&#xa;    lecturaAnterior &lt;- 0&#xa;    lecturaActual &lt;- 0&#xa;    precioKwh &lt;- 0&#xa;    tieneAnterior &lt;- Falso&#xa;    tieneActual &lt;- Falso&#xa;    tienePrecio &lt;- Falso&#xa;    tieneResultado &lt;- Falso&#xa;&#xa;    Repetir&#xa;        Escribir &quot;==========================================&quot;&#xa;        Escribir &quot; SISTEMA DE CONSUMO ELECTRICO DEL HOGAR&quot;&#xa;        Escribir &quot;==========================================&quot;&#xa;        Escribir &quot;1. Registrar lectura anterior&quot;&#xa;        Escribir &quot;2. Registrar lectura actual&quot;&#xa;        Escribir &quot;3. Ingresar precio por kWh&quot;&#xa;        Escribir &quot;4. Calcular consumo y costo estimado&quot;&#xa;        Escribir &quot;5. Consultar ultimo resultado&quot;&#xa;        Escribir &quot;6. Salir&quot;&#xa;        Escribir &quot;Seleccione una opcion:&quot;&#xa;        Leer opcion&#xa;&#xa;        Segun opcion Hacer&#xa;            1:&#xa;                Escribir &quot;Lectura anterior (kWh):&quot;&#xa;                Leer valor&#xa;                Si valor &lt; 0 Entonces&#xa;                    Escribir &quot;Error: la lectura no puede ser negativa&quot;&#xa;                Sino&#xa;                    lecturaAnterior &lt;- valor&#xa;                    tieneAnterior &lt;- Verdadero&#xa;                    tieneResultado &lt;- Falso&#xa;                FinSi&#xa;            2:&#xa;                Escribir &quot;Lectura actual (kWh):&quot;&#xa;                Leer valor&#xa;                Si valor &lt; 0 Entonces&#xa;                    Escribir &quot;Error: la lectura no puede ser negativa&quot;&#xa;                Sino&#xa;                    lecturaActual &lt;- valor&#xa;                    tieneActual &lt;- Verdadero&#xa;                    tieneResultado &lt;- Falso&#xa;                FinSi&#xa;            3:&#xa;                Escribir &quot;Precio por kWh:&quot;&#xa;                Leer valor&#xa;                Si valor &lt;= 0 Entonces&#xa;                    Escribir &quot;Error: el precio debe ser mayor que 0&quot;&#xa;                Sino&#xa;                    precioKwh &lt;- valor&#xa;                    tienePrecio &lt;- Verdadero&#xa;                    tieneResultado &lt;- Falso&#xa;                FinSi&#xa;            4:&#xa;                Si NO tieneAnterior O NO tieneActual O NO tienePrecio Entonces&#xa;                    Escribir &quot;Error: faltan datos para calcular&quot;&#xa;                Sino&#xa;                    Si lecturaActual &lt; lecturaAnterior Entonces&#xa;                        Escribir &quot;Error: la lectura actual es menor&quot;&#xa;                    Sino&#xa;                        consumo &lt;- lecturaActual - lecturaAnterior&#xa;                        costo &lt;- consumo * precioKwh&#xa;                        tieneResultado &lt;- Verdadero&#xa;                        Escribir &quot;Consumo: &quot;, consumo, &quot; kWh&quot;&#xa;                        Escribir &quot;Costo estimado: &quot;, costo&#xa;                    FinSi&#xa;                FinSi&#xa;            5:&#xa;                Si tieneResultado Entonces&#xa;                    Escribir &quot;Lectura anterior: &quot;, lecturaAnterior&#xa;                    Escribir &quot;Lectura actual: &quot;, lecturaActual&#xa;                    Escribir &quot;Precio por kWh: &quot;, precioKwh&#xa;                    Escribir &quot;Consumo: &quot;, consumo, &quot; kWh&quot;&#xa;                    Escribir &quot;Costo estimado: &quot;, costo&#xa;                Sino&#xa;                    Escribir &quot;No hay resultado; calcule primero (opcion 4)&quot;&#xa;                FinSi&#xa;            6:&#xa;                Escribir &quot;Saliendo del sistema...&quot;&#xa;            De Otro Modo:&#xa;                Escribir &quot;Opcion invalida (1 a 6)&quot;&#xa;        FinSegun&#xa;    Hasta Que opcion = 6&#xa;FinAlgoritmo&#xa;&#xa;Nota: leerOpcion() y leerDouble() validan que la entrada sea&#xa;numerica; si no lo es, muestran un error y vuelven a pedir el dato.&#xa;En caso 4, las validaciones se evaluan en este orden:&#xa;1) falta lectura anterior, 2) falta lectura actual,&#xa;3) falta precio, 4) lectura actual &lt; lectura anterior.&lt;/pre&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#ffffff;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1160" height="1706" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
